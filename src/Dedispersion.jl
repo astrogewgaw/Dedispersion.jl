@@ -18,13 +18,17 @@ which is reexported too, e.g. `TreeDedispersion.ndms(plan)`.
 """
 module Dedispersion
 
-using Reexport
+using DirectDedispersion: DDPlan, DirectDedispersion, dd, dd!
+using SubbandDedispersion: SubbandDedisperser, SubbandDedispersion, SubbandPlan, subdd, subdd!
+using TreeDedispersion: TreeDedisperser, TreeDedispersion, TreePlan, treedd, treedd!
+using FourierDedispersion: DDMTFFTPlan, FourierDedispersion, fftdd, fftdd!
+using FastDedispersion: FDMT, FDMTFFT, FDMTPlan, FastDedispersion, fastdd, fastdd!
+using RollingDedispersion: RollPlan, RollingDedispersion, rolldd, rolldd!
 
-@reexport using DirectDedispersion: DirectDedispersion, DDPlan, dd, dd!
-@reexport using SubbandDedispersion: SubbandDedispersion, SubbandPlan, SubbandDedisperser, subdd, subdd!
-@reexport using TreeDedispersion: TreeDedispersion, TreePlan, TreeDedisperser, treedd, treedd!
-@reexport using FourierDedispersion: FourierDedispersion, DDMTFFTPlan, fftdd, fftdd!
-@reexport using FastDedispersion: FastDedispersion, FDMTPlan, FDMT, FDMTFFT, fastdd, fastdd!
-@reexport using RollingDedispersion: RollingDedispersion, RollPlan, rolldd, rolldd!
+export DDMTFFTPlan, DDPlan, DirectDedispersion, FDMT, FDMTFFT, FDMTPlan,
+    FastDedispersion, FourierDedispersion, RollPlan, RollingDedispersion,
+    SubbandDedisperser, SubbandDedispersion, SubbandPlan, TreeDedisperser,
+    TreeDedispersion, TreePlan, dd, dd!, fastdd, fastdd!, fftdd, fftdd!, rolldd, rolldd!,
+    subdd, subdd!, treedd, treedd!
 
 end
