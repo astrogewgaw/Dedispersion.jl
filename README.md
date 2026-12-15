@@ -14,31 +14,14 @@
 
 As radio waves travel through space, they pass through a lot of ionised gas, or plasma. This plasma acts, in many ways, like a prism; that is, it slows down radio waves at lower frequencies. Thus, radio waves at higher frequencies arrive earlier than those at lower frequencies. These delays introduce a smearing effect into time-domain data. **Dedispersion** is a technique used to undo this smearing effect, allowing us to detect both single and/or periodic pulses from sources such as pulsars, rotational radio transients (or RRATs), and fast radio bursts (or FRBs). `Dedispersion.jl` is a meta-package that brings together packages implementing various dedispersion algorithms in pure Julia. Each package's main function has its own name, so all of them can be used side by side:
 
-| Package | Algorithm | Functions | Plan / streaming types |
-|:--- |:--- |:--- |:--- |
-| [**`DirectDedispersion.jl`**](https://github.com/astrogewgaw/DirectDedispersion.jl) | Direct (brute-force) | `dd`, `dd!` | `DDPlan` |
-| [**`SubbandDedispersion.jl`**](https://github.com/astrogewgaw/SubbandDedispersion.jl) | Subband, as PRESTO's `prepsubband` | `subdd`, `subdd!` | `SubbandPlan`, `SubbandDedisperser` |
-| [**`TreeDedispersion.jl`**](https://github.com/astrogewgaw/TreeDedispersion.jl) | Taylor tree | `treedd`, `treedd!` | `TreePlan`, `TreeDedisperser` |
-| [**`FastDedispersion.jl`**](https://github.com/astrogewgaw/FastDedispersion.jl) | Fast DM transform (FDMT) | `fastdd`, `fastdd!` | `FDMTPlan`, `FDMT`, `FDMTFFT` |
-| [**`FourierDedispersion.jl`**](https://github.com/astrogewgaw/FourierDedispersion.jl) | Fourier-domain | `fftdd`, `fftdd!` | `DDMTFFTPlan` |
-| [**`RollingDedispersion.jl`**](https://github.com/astrogewgaw/RollingDedispersion.jl) | Rolling (circular shifts) | `rolldd`, `rolldd!` | `RollPlan` |
-
-All of them share the same conventions. The input is an `nf × nt` dynamic spectrum `I`, with the highest frequency channel first, as in a filterbank file. `fₕ` is the centre of the highest channel and `Δf` the total bandwidth, both in MHz, and `δt` the sampling time, in seconds. A plan is built from `(fₕ, Δf, nf, δt, dms)` (Tree sets its own DM grid, and Rolling takes a single DM) and run as `xdd(I, plan)`, or in place as `xdd!(out, I, plan)`; most functions also take the parameters directly:
-
-```julia
-using Dedispersion
-
-dms = range(0.0, 1000.0, 2001)
-
-DMT = dd(I, DDPlan(fₕ, Δf, nf, δt, dms))       # direct
-DMT = subdd(I, SubbandPlan(fₕ, Δf, nf, δt, dms, 32))
-DMT = fftdd(I, DDMTFFTPlan(fₕ, Δf, nf, δt, dms))
-DMT = fastdd(I, fₕ, Δf, δt, dms)                # FDMT
-DMTs = treedd(I, fₕ, Δf, δt; dmₕ = 1000.0)     # one matrix per tree level
-I′ = rolldd(I, fₕ, Δf, δt, 1000.0)             # a dedispersed dynamic spectrum
-```
-
-Each DM transform is an `nsamples × ndms` matrix, with each column the time series at one DM. Helpers whose names the packages share, such as `ndms`, `dms`, `nsamples`, `process!` and `reset!`, are not reexported; call them through their package, which is: `TreeDedispersion.ndms(plan)`. More information on how to use each package can be found in its documentation.
+| Package                                     | Algorithm                          | Functions             | Plans                          |
+|:------------------------------------------- |:---------------------------------- |:--------------------- |:------------------------------ |
+| [**`DirectDedispersion.jl`**][direct]       | Direct (brute-force)               | `dd`, `dd!`           | `DDPlan`                       |
+| [**`SubbandDedispersion.jl`**][subband]     | Subband, as PRESTO's `prepsubband` | `subdd`, `subdd!`     | `SubbandPlan`                  |
+| [**`TreeDedispersion.jl`**][tree]           | Taylor tree                        | `treedd`, `treedd!`   | `TreePlan`                     |
+| [**`FastDedispersion.jl`**][fast]           | Fast DM transform (FDMT)           | `fastdd`, `fastdd!`   | `FDMTPlan`, `FDMT`, `FDMTFFT`  |
+| [**`FourierDedispersion.jl`**][fourier]     | Fourier-domain                     | `fftdd`, `fftdd!`     | `DDMTFFTPlan`                  |
+| [**`RollingDedispersion.jl`**][rolling]     | Rolling (circular shifts)          | `rolldd`, `rolldd!`   | `RollPlan`                     |
 
 Install it by typing and running:
 
@@ -48,9 +31,40 @@ Install it by typing and running:
 
 in the Julia REPL.
 
+## Usage
+
+All but `RollingDedispersion.jl`, which shifts a dynamic spectrum by a single DM, are built on [**`DedispersionBase.jl`**][base] and share one API. The input is an `nf × nt` dynamic spectrum `I`, with the highest frequency channel first, as in a filterbank file, or a [**`TimeDomainData.jl`**][tdd] `DynamicSpectrum`, which carries its own frequencies and sampling time. `fₕ` is the centre of the highest channel and `Δf` the total bandwidth, both in MHz, and `δt` the sampling time, in seconds:
+
+```julia
+using Dedispersion
+
+dms = range(0.0, 1000.0, 2001)
+
+DMT = dd(I, DDPlan(fₕ, Δf, nf, δt, dms))                 # direct, with a plan
+DMT = dd(I, fₕ, Δf, δt, 0.0, 1000.0, 2001)               # the same, building the plan
+DMT = subdd(I, fₕ, Δf, δt, dms; nsub = 32)               # subband
+DMT = fftdd(I, fₕ, Δf, δt, dms)                          # Fourier-domain
+DMT = fastdd(I, fₕ, Δf, δt, dms)                         # FDMT
+DMTs = treedd(I, fₕ, Δf, δt; dmₕ = 1000.0)               # one matrix per tree level
+I′ = rolldd(I, fₕ, Δf, δt, 1000.0)                       # a dedispersed dynamic spectrum
+
+sd = Dedisperser(DDPlan(fₕ, Δf, nf, δt, dms))            # a stream, block by block
+DMT = process!(sd, block)
+```
+
+Each DM transform is an `nsamples × ndms` matrix, with each column the time series at one DM. Every function also has an in-place version (`dd!`, `subdd!`, …), and every plan works with the generic `dedisperse` and `dedisperse!`. These are reexported, along with `Dedisperser`, `process!`, `reset!`, `dms`, `ndms` and `nsamples`. More information on how to use each package can be found in its documentation.
+
 </div>
 
 [gitmoji]: https://gitmoji.dev
+[direct]: https://github.com/astrogewgaw/DirectDedispersion.jl
+[subband]: https://github.com/astrogewgaw/SubbandDedispersion.jl
+[tree]: https://github.com/astrogewgaw/TreeDedispersion.jl
+[fast]: https://github.com/astrogewgaw/FastDedispersion.jl
+[fourier]: https://github.com/astrogewgaw/FourierDedispersion.jl
+[rolling]: https://github.com/astrogewgaw/RollingDedispersion.jl
+[base]: https://github.com/astrogewgaw/DedispersionBase.jl
+[tdd]: https://github.com/astrogewgaw/TimeDomainData.jl
 [gitmoji_badge]: https://img.shields.io/badge/gitmoji-%20😜%20😍-FFDD67.svg?style=for-the-badge
 [stars]: https://img.shields.io/github/stars/astrogewgaw/Dedispersion.jl?style=for-the-badge
 [license]: https://img.shields.io/github/license/astrogewgaw/Dedispersion.jl?style=for-the-badge

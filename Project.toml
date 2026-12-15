@@ -1,6 +1,6 @@
 name = "Dedispersion"
 uuid = "fc859fcf-df02-4415-b05f-e38a41bf0974"
-version = "0.2.0"
+version = "0.1.0"
 authors = ["Ujjwal Panda <ujjwalpanda97@gmail.com>"]
 
 [deps]
@@ -23,10 +23,10 @@ TreeDedispersion = {path = "../TreeDedispersion"}
 
 [compat]
 DedispersionBase = "0.1"
-DirectDedispersion = "0.3"
-FastDedispersion = "0.3"
-FourierDedispersion = "0.2"
-RollingDedispersion = "0.2"
-SubbandDedispersion = "0.2"
-TreeDedispersion = "0.2"
+DirectDedispersion = "0.1"
+FastDedispersion = "0.1"
+FourierDedispersion = "0.1"
+RollingDedispersion = "0.1"
+SubbandDedispersion = "0.1"
+TreeDedispersion = "0.1"
 julia = "1.10"
