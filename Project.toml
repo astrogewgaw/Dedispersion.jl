@@ -1,9 +1,10 @@
 name = "Dedispersion"
 uuid = "fc859fcf-df02-4415-b05f-e38a41bf0974"
-version = "0.1.0"
+version = "0.2.0"
 authors = ["Ujjwal Panda <ujjwalpanda97@gmail.com>"]
 
 [deps]
+DedispersionBase = "147ac7aa-d35f-48be-b111-6f33f80b9107"
 DirectDedispersion = "a2b09c40-4565-4331-b8db-e5f4adc7e768"
 FastDedispersion = "cc06def3-2353-4c98-8bd7-2d137bd7be85"
 FourierDedispersion = "2706a3a2-fd45-4002-b793-a30823d1a0a2"
@@ -12,6 +13,7 @@ SubbandDedispersion = "5447e0c7-7cb0-47da-bf04-7f6733444253"
 TreeDedispersion = "5e5ebbd1-75fa-416e-b343-8cebd9f4550e"
 
 [sources]
+DedispersionBase = {path = "../DedispersionBase"}
 DirectDedispersion = {path = "../DirectDedispersion"}
 FastDedispersion = {path = "../FastDedispersion"}
 FourierDedispersion = {path = "../FourierDedispersion"}
@@ -20,10 +22,11 @@ SubbandDedispersion = {path = "../SubbandDedispersion"}
 TreeDedispersion = {path = "../TreeDedispersion"}
 
 [compat]
-DirectDedispersion = "0.2"
-FastDedispersion = "0.2"
-FourierDedispersion = "0.1"
-RollingDedispersion = "0.1"
-SubbandDedispersion = "0.1"
-TreeDedispersion = "0.1"
+DedispersionBase = "0.1"
+DirectDedispersion = "0.3"
+FastDedispersion = "0.3"
+FourierDedispersion = "0.2"
+RollingDedispersion = "0.2"
+SubbandDedispersion = "0.2"
+TreeDedispersion = "0.2"
 julia = "1.10"
