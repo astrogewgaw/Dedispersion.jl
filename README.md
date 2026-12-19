@@ -6,6 +6,10 @@
 ![License][license]
 ![GitHub Stars][stars]
 [![Gitmoji Badge][gitmoji_badge]][gitmoji]
+[![CI][ci_badge]][ci]
+[![Coverage][coverage_badge]][coverage]
+[![Code Style: Blue][blue_badge]][blue]
+[![Code Style: Runic][runic_badge]][runic]
 
 <br/>
 </div>
@@ -33,7 +37,7 @@ in the Julia REPL.
 
 ## Usage
 
-All but `RollingDedispersion.jl`, which shifts a dynamic spectrum by a single DM, are built on [**`DedispersionBase.jl`**][base] and share one API. The input is an `nf × nt` dynamic spectrum `I`, with the highest frequency channel first, as in a filterbank file, or a [**`TimeDomainData.jl`**][tdd] `DynamicSpectrum`, which carries its own frequencies and sampling time. `fₕ` is the centre of the highest channel and `Δf` the total bandwidth, both in MHz, and `δt` the sampling time, in seconds:
+All but `RollingDedispersion.jl`, which shifts a dynamic spectrum by a single DM, are built on [**`DedispersionBase.jl`**][base] and share one API. The input is an `nf × nt` dynamic spectrum `I`, with the highest frequency channel first, as in a filterbank file, or a [**`TimeDomainRadioData.jl`**][tdd] `DynamicSpectrum`, which carries its own frequencies and sampling time. `fₕ` is the centre of the highest channel and `Δf` the total bandwidth, both in MHz, and `δt` the sampling time, in seconds:
 
 ```julia
 using Dedispersion
@@ -64,7 +68,15 @@ Each DM transform is an `nsamples × ndms` matrix, with each column the time ser
 [fourier]: https://github.com/astrogewgaw/FourierDedispersion.jl
 [rolling]: https://github.com/astrogewgaw/RollingDedispersion.jl
 [base]: https://github.com/astrogewgaw/DedispersionBase.jl
-[tdd]: https://github.com/astrogewgaw/TimeDomainData.jl
+[tdd]: https://github.com/astrogewgaw/TimeDomainRadioData.jl
 [gitmoji_badge]: https://img.shields.io/badge/gitmoji-%20😜%20😍-FFDD67.svg?style=for-the-badge
 [stars]: https://img.shields.io/github/stars/astrogewgaw/Dedispersion.jl?style=for-the-badge
 [license]: https://img.shields.io/github/license/astrogewgaw/Dedispersion.jl?style=for-the-badge
+[ci]: https://github.com/astrogewgaw/Dedispersion.jl/actions/workflows/CI.yml
+[ci_badge]: https://img.shields.io/github/actions/workflow/status/astrogewgaw/Dedispersion.jl/CI.yml?branch=main&label=CI&style=for-the-badge
+[coverage]: https://codecov.io/gh/astrogewgaw/Dedispersion.jl
+[coverage_badge]: https://img.shields.io/codecov/c/github/astrogewgaw/Dedispersion.jl?style=for-the-badge
+[blue]: https://github.com/JuliaDiff/BlueStyle
+[blue_badge]: https://img.shields.io/badge/code%20style-blue-4495d1.svg?style=for-the-badge
+[runic]: https://github.com/fredrikekre/Runic.jl
+[runic_badge]: https://img.shields.io/badge/code_style-%E1%9A%B1%E1%9A%A2%E1%9A%BE%E1%9B%81%E1%9A%B2-black?style=for-the-badge
