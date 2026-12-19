@@ -30,18 +30,27 @@ reexported; call them through their package, which is reexported too, e.g.
 """
 module Dedispersion
 
-using DirectDedispersion: DDPlan, DirectDedispersion, dd, dd!
+using DedispersionBase:
+    DedispersionBase,
+    Dedisperser,
+    dedisperse,
+    dedisperse!,
+    dms,
+    ndms,
+    nsamples,
+    process!,
+    reset!
+using DirectDedispersion: DirectDedispersion, DDPlan, dd, dd!
+using FastDedispersion: FastDedispersion, FDMT, FDMTFFT, FDMTPlan, fastdd, fastdd!
+using FourierDedispersion: FourierDedispersion, DDMTFFTPlan, fftdd, fftdd!
+using RollingDedispersion: RollingDedispersion, RollPlan, rolldd, rolldd!
 using SubbandDedispersion: SubbandDedispersion, SubbandPlan, subdd, subdd!
 using TreeDedispersion: TreeDedispersion, TreePlan, treedd, treedd!
-using FourierDedispersion: DDMTFFTPlan, FourierDedispersion, fftdd, fftdd!
-using FastDedispersion: FDMT, FDMTFFT, FDMTPlan, FastDedispersion, fastdd, fastdd!
-using RollingDedispersion: RollPlan, RollingDedispersion, rolldd, rolldd!
-using DedispersionBase: DedispersionBase, Dedisperser, dedisperse, dedisperse!, dms, ndms, nsamples,
-    process!, reset!
 
-export DDMTFFTPlan, DDPlan, DedispersionBase, Dedisperser, DirectDedispersion, FDMT, FDMTFFT, FDMTPlan,
-    FastDedispersion, FourierDedispersion, RollPlan, RollingDedispersion, SubbandDedispersion,
-    SubbandPlan, TreeDedispersion, TreePlan, dd, dd!, dedisperse, dedisperse!, dms, fastdd, fastdd!,
-    fftdd, fftdd!, ndms, nsamples, process!, reset!, rolldd, rolldd!, subdd, subdd!, treedd, treedd!
+export DDMTFFTPlan, DDPlan, DedispersionBase, Dedisperser, DirectDedispersion, FDMT, FDMTFFT
+export FDMTPlan, FastDedispersion, FourierDedispersion, RollPlan, RollingDedispersion
+export SubbandDedispersion, SubbandPlan, TreeDedispersion, TreePlan, dd, dd!, dedisperse
+export dedisperse!, dms, fastdd, fastdd!, fftdd, fftdd!, ndms, nsamples, process!, reset!
+export rolldd, rolldd!, subdd, subdd!, treedd, treedd!
 
 end

@@ -1,0 +1,22 @@
+name: Runic formatting
+on:
+  push:
+    branches:
+      - main
+    tags: ["*"]
+  pull_request:
+jobs:
+  runic:
+    name: Runic
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: "1"
+      - uses: julia-actions/cache@v3
+      # Runic pinned to a minor version, so that a new release that changes its
+      # output does not fail CI: update it deliberately, and reformat.
+      - uses: fredrikekre/runic-action@v1
+        with:
+          version: "1.13"
